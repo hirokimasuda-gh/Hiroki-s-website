@@ -140,7 +140,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;bo
   .hero figure{gap:20px}
   .hero figure p{font-size:14px}
   .toc{flex-direction:column}
-  .math{font-size:min(16px,3.8vw)}
+  .math{font-size:min(16px,3.6vw)}
   .n3{grid-template-columns:minmax(0,1fr)}
   .n3 > div{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:center}
   .n3 p{margin:0}

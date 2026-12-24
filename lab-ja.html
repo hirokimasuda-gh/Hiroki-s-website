@@ -52,8 +52,8 @@
       <h3>ランダムウォーク<br>とブラウン運動</h3>
       <div>
         <p>コインを投げ、表なら上へ、裏なら下へ1歩進みます。これを繰り返す<strong>ランダムウォーク</strong>は、時間とともに偶然に変化する量、すなわち<strong>確率過程</strong>の最も簡単な例です。</p>
-        <p>歩数 <math><mi>n</mi></math> を増やしながら1歩の幅を <math><msup><mi>n</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></math> に縮めていくと、動きは<strong>ブラウン運動</strong>と呼ばれる連続な確率過程に近づきます。確率論で学ぶ中心極限定理を、1点での分布から「軌跡全体」へと広げた定理（ドンスカーの定理）です。</p>
-        <div class="math"><math display="block"><msup><mi>n</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mo>⌊</mo><mi>n</mi><mi>t</mi><mo>⌋</mo></mrow></munderover><msub><mi>ξ</mi><mi>k</mi></msub><mover><mo>⟶</mo><mrow><mtext>分布</mtext></mrow></mover><msub><mi>W</mi><mi>t</mi></msub><mspace width="1em"/><mrow><mo>(</mo><mi>n</mi><mo>→</mo><mi>∞</mi><mo>)</mo></mrow></math></div>
+        <p>歩数 <math><mi>n</mi></math> を増やしながら1歩の幅を <math><msup><mi>n</mi><mrow><mo lspace="0" rspace="0">−</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msup></math> に縮めていくと、動きは<strong>ブラウン運動</strong>と呼ばれる連続な確率過程に近づきます。確率論で学ぶ中心極限定理を、1点での分布から「軌跡全体」へと広げた定理（ドンスカーの定理）です。</p>
+        <div class="math"><math display="block"><msup><mi>n</mi><mrow><mo lspace="0" rspace="0">−</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msup><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mo>⌊</mo><mi>n</mi><mi>t</mi><mo>⌋</mo></mrow></munderover><msub><mi>ξ</mi><mi>k</mi></msub><mover><mo>⟶</mo><mrow><mtext>分布</mtext></mrow></mover><msub><mi>W</mi><mi>t</mi></msub><mspace width="1em"/><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>→</mo><mi>∞</mi><mo stretchy="false">)</mo></mrow></math></div>
         <p>ここで <math><msub><mi>ξ</mi><mi>k</mi></msub></math> は、確率1/2ずつで ±1 をとる独立な確率変数です。極限に現れる <math><msub><mi>W</mi><mi>t</mi></msub></math> の軌跡は、連続でありながら、確率1でどの時点でも微分できません。</p>
         <figure class="sim">
           <div class="panels n3">
@@ -85,7 +85,7 @@
           <figcaption>3種類のレヴィ過程の軌跡。橙色の縦線が跳び（安定過程では大きな跳びだけを示す）。縦軸の縮尺は図ごとに異なる。</figcaption>
         </figure>
         <p>これほど多様な動きをするレヴィ過程ですが、その分布は一つの式で完全に書き表せます。<strong>レヴィ・ヒンチンの公式</strong>です。</p>
-        <div class="math"><math display="block"><mi>E</mi><mo>[</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>u</mi><msub><mi>X</mi><mi>t</mi></msub></mrow></msup><mo>]</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>t</mi><mi>ψ</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></msup></math><math display="block"><mi>ψ</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>i</mi><mi>b</mi><mi>u</mi><mo>−</mo><mfrac><mrow><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>u</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>+</mo><msub><mo>∫</mo><mrow><mi>z</mi><mo>≠</mo><mn>0</mn></mrow></msub><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>u</mi><mi>z</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>−</mo><mi>i</mi><mi>u</mi><mi>z</mi><msub><mn mathvariant="bold">1</mn><mrow><mo>{</mo><mo>|</mo><mi>z</mi><mo>|</mo><mo>≤</mo><mn>1</mn><mo>}</mo></mrow></msub><mo>)</mo></mrow><mi>ν</mi><mo>(</mo><mi>d</mi><mi>z</mi><mo>)</mo></math></div>
+        <div class="math"><math display="block"><mi>E</mi><mo stretchy="false">[</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>u</mi><msub><mi>X</mi><mi>t</mi></msub></mrow></msup><mo stretchy="false">]</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>t</mi><mi>ψ</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow></msup></math><math display="block"><mi>ψ</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mi>i</mi><mi>b</mi><mi>u</mi><mo>−</mo><mfrac><mrow><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>u</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>+</mo><msub><mo>∫</mo><mrow><mi>z</mi><mo>≠</mo><mn>0</mn></mrow></msub><mrow><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>u</mi><mi>z</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>−</mo><mi>i</mi><mi>u</mi><mi>z</mi><msub><mn mathvariant="bold">1</mn><mrow><mo stretchy="false">{</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>≤</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></msub><mo stretchy="false">)</mo></mrow><mi>ν</mi><mo stretchy="false">(</mo><mi>d</mi><mi>z</mi><mo stretchy="false">)</mo></math></div>
         <p><math><mi>b</mi></math> は一定の速さの移動、<math><mi>σ</mi></math> はブラウン運動の大きさ、<math><mi>ν</mi></math> はどのくらいの大きさの跳びがどのくらいの頻度で起こるかを表す「レヴィ測度」です。フーリエ解析と測度論が、偶然の動きを分類する道具になります。</p>
       </div>
     </section>
@@ -93,7 +93,7 @@
       <h3>確率微分方程式：<br>偶然が動かす系</h3>
       <div>
         <p>微分方程式に偶然の力を加えると、<strong>確率微分方程式</strong>になります。代表例が、レヴィ過程で駆動されるオルンシュタイン・ウーレンベック過程です。</p>
-        <div class="math"><math display="block"><mi>d</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mo>−</mo><mi>θ</mi><msub><mi>X</mi><mi>t</mi></msub><mi>d</mi><mi>t</mi><mo>+</mo><mi>d</mi><msub><mi>Z</mi><mi>t</mi></msub></math></div>
+        <div class="math"><math display="block"><mi>d</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>θ</mi><msub><mi>X</mi><mi>t</mi></msub><mi>d</mi><mi>t</mi><mo>+</mo><mi>d</mi><msub><mi>Z</mi><mi>t</mi></msub></math></div>
         <p><math><mi>θ</mi><mo>></mo><mn>0</mn></math> は中心へ引き戻す力の強さ、<math><msub><mi>Z</mi><mi>t</mi></msub></math> は系を揺らすレヴィ過程です。どこから出発しても、時間がたつと出発点の影響は薄れ、同じ確率的な変動に落ち着きます。このような長期的な安定性の代表が<strong>エルゴード性</strong>で、1本の長い観測データから系の性質を推測するための土台になります。</p>
         <figure class="sim">
           <div class="panels n2">
