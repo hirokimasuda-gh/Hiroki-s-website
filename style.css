@@ -61,8 +61,7 @@ ol.pubs > li::marker{color:var(--sub);font-size:15px;font-variant-numeric:tabula
 ol.pubs + ul.pubs{padding-left:40px}
 .rows > li{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);gap:0 var(--gap);align-items:baseline}
 .rows > li + li{margin-top:12px}
-.rows .d{color:var(--sub);font-size:15px;font-variant-numeric:tabular-nums}
-.rows .d:lang(ja){white-space:nowrap}
+.rows .d{white-space:nowrap;color:var(--sub);font-size:15px;font-variant-numeric:tabular-nums}
 .inline{display:flex;flex-wrap:wrap;gap:8px 28px}
 details{border-top:1px solid var(--line)}
 summary{padding:20px 0;font-weight:600;color:var(--accent);cursor:pointer}
