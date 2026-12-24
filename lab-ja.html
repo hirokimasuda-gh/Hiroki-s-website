@@ -24,15 +24,145 @@
   <main class="lab">
     <p class="modified">最終更新: 2026年12月24日</p>
     <h1>研究室案内</h1>
+    <div class="hero">
+      <div class="lead">
+        <p>偶然の動きの背後にある法則を、<br>データから読み解く。</p>
+      </div>
+      <figure>
+        <div><img src="images/plane-bm.svg" width="460" height="460" alt="平面上のブラウン運動の軌跡"><p><b>ブラウン運動</b>途切れず、小刻みに動く</p></div>
+        <div><img src="images/plane-stable.svg" width="460" height="460" alt="平面上の安定過程の軌跡"><p><b>安定過程（レヴィ過程の一種）</b>ときどき、大きく跳ぶ</p></div>
+      </figure>
+    </div>
+    <p class="cap">平面上を動く粒子のシミュレーション（縮尺は左右で異なる）</p>
+    <ul class="inline toc">
+      <li><a href="#lab-intro">入門：偶然の動きをとらえる</a></li>
+      <li><a href="#lab-research">研究内容</a></li>
+      <li><a href="#lab-fields">応用分野</a></li>
+      <li><a href="#lab-join">研究室を希望する方へ</a></li>
+    </ul>
     <section>
-      <h2>研究室の紹介</h2>
+      <h3>研究室の紹介</h3>
       <div>
         <p>時間とともに不規則に変動する現象を確率過程でモデル化し、観測データからその仕組みを推測するための統計学を研究しています。対象は、神経細胞の電位、患者さんごとの検査値の推移、脳画像、電力需要など多岐にわたります。</p>
-        <p>個別のデータ解析にとどまらず、推定法がなぜ、どの程度信頼できるのかを数学的に明らかにし、実際に計算できる手法として提供することを目指しています。以下では、現在関心のある応用分野を、最近の論文とともに紹介します。</p>
+        <p>個別のデータ解析にとどまらず、推定法がなぜ、どの程度信頼できるのかを数学的に明らかにし、実際に計算できる手法として提供することを目指しています。以下では、まず確率過程とレヴィ過程を概説し、続いて研究内容と、現在関心のある応用分野を紹介します。</p>
+      </div>
+    </section>
+    <h2 class="part" id="lab-intro">入門 <span>偶然の動きをとらえる</span></h2>
+    <section>
+      <h3>ランダムウォーク<br>とブラウン運動</h3>
+      <div>
+        <p>コインを投げ、表なら上へ、裏なら下へ1歩進みます。これを繰り返す<strong>ランダムウォーク</strong>は、時間とともに偶然に変化する量、すなわち<strong>確率過程</strong>の最も簡単な例です。</p>
+        <p>歩数 <math><mi>n</mi></math> を増やしながら1歩の幅を <math><msup><mi>n</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></math> に縮めていくと、動きは<strong>ブラウン運動</strong>と呼ばれる連続な確率過程に近づきます。確率論で学ぶ中心極限定理を、1点での分布から「軌跡全体」へと広げた定理（ドンスカーの定理）です。</p>
+        <div class="math"><math display="block"><msup><mi>n</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mo>⌊</mo><mi>n</mi><mi>t</mi><mo>⌋</mo></mrow></munderover><msub><mi>ξ</mi><mi>k</mi></msub><mover><mo>⟶</mo><mrow><mtext>分布</mtext></mrow></mover><msub><mi>W</mi><mi>t</mi></msub><mspace width="1em"/><mrow><mo>(</mo><mi>n</mi><mo>→</mo><mi>∞</mi><mo>)</mo></mrow></math></div>
+        <p>ここで <math><msub><mi>ξ</mi><mi>k</mi></msub></math> は、確率1/2ずつで ±1 をとる独立な確率変数です。極限に現れる <math><msub><mi>W</mi><mi>t</mi></msub></math> の軌跡は、連続でありながら、確率1でどの時点でも微分できません。</p>
+        <figure class="sim">
+          <div class="panels n3">
+            <div><div><img src="images/walk-20.svg" alt="20歩のランダムウォーク" width="480" height="320"></div><p><b>20歩</b></p></div>
+            <div><div><img src="images/walk-200.svg" alt="200歩のランダムウォーク" width="480" height="320"></div><p><b>200歩</b></p></div>
+            <div><div><img src="images/walk-bm.svg" alt="ブラウン運動" width="480" height="320"></div><p><b>ブラウン運動</b></p></div>
+          </div>
+          <figcaption>歩数を増やすと、ランダムウォークはブラウン運動に近づく。横軸は時間、縦軸は位置で、縮尺は3枚とも同じ。</figcaption>
+        </figure>
       </div>
     </section>
     <section>
-      <h2>数理生物学</h2>
+      <h3>レヴィ過程：<br>跳びのある世界</h3>
+      <div>
+        <p>株価の急落、神経細胞の発火、機器の異常値。現実のデータには、連続な動きだけでは表しにくい急な変化が現れます。これを自然に扱えるのが<strong>レヴィ過程</strong>です。名前は、フランスの数学者ポール・レヴィに由来します。</p>
+        <p>レヴィ過程は、0から出発し、次の性質をもつ確率過程です。</p>
+        <ul class="points">
+          <li><b>独立増分性</b>：重ならない時間帯の変化量は、互いに独立である。</li>
+          <li><b>定常増分性</b>：変化量の分布は、時間帯の長さだけで決まる。</li>
+          <li><b>確率連続性</b>：あらかじめ決めた時刻にちょうど跳ぶ確率は0である。</li>
+        </ul>
+        <p>ブラウン運動も、一定の割合で跳びが起こる複合ポアソン過程も、レヴィ過程の仲間です。有限の時間のうちに、跳びが無限に多く起こるものもあります。</p>
+        <figure class="sim">
+          <div class="panels n3">
+            <div><div><img src="images/levy-bm.svg" alt="ブラウン運動の軌跡" width="480" height="320"></div><p><b>ブラウン運動</b>跳びがない</p></div>
+            <div><div><img src="images/levy-cp.svg" alt="複合ポアソン過程の軌跡" width="480" height="320"></div><p><b>複合ポアソン過程</b>跳びは有限回</p></div>
+            <div><div><img src="images/levy-stable.svg" alt="安定過程の軌跡" width="480" height="320"></div><p><b>安定過程</b>跳びは無限回</p></div>
+          </div>
+          <figcaption>3種類のレヴィ過程の軌跡。橙色の縦線が跳び（安定過程では大きな跳びだけを示す）。縦軸の縮尺は図ごとに異なる。</figcaption>
+        </figure>
+        <p>これほど多様な動きをするレヴィ過程ですが、その分布は一つの式で完全に書き表せます。<strong>レヴィ・ヒンチンの公式</strong>です。</p>
+        <div class="math"><math display="block"><mi>E</mi><mo>[</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>u</mi><msub><mi>X</mi><mi>t</mi></msub></mrow></msup><mo>]</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>t</mi><mi>ψ</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></msup></math><math display="block"><mi>ψ</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>i</mi><mi>b</mi><mi>u</mi><mo>−</mo><mfrac><mrow><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>u</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>+</mo><msub><mo>∫</mo><mrow><mi>z</mi><mo>≠</mo><mn>0</mn></mrow></msub><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>u</mi><mi>z</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>−</mo><mi>i</mi><mi>u</mi><mi>z</mi><msub><mn mathvariant="bold">1</mn><mrow><mo>{</mo><mo>|</mo><mi>z</mi><mo>|</mo><mo>≤</mo><mn>1</mn><mo>}</mo></mrow></msub><mo>)</mo></mrow><mi>ν</mi><mo>(</mo><mi>d</mi><mi>z</mi><mo>)</mo></math></div>
+        <p><math><mi>b</mi></math> は一定の速さの移動、<math><mi>σ</mi></math> はブラウン運動の大きさ、<math><mi>ν</mi></math> はどのくらいの大きさの跳びがどのくらいの頻度で起こるかを表す「レヴィ測度」です。フーリエ解析と測度論が、偶然の動きを分類する道具になります。</p>
+      </div>
+    </section>
+    <section>
+      <h3>確率微分方程式：<br>偶然が動かす系</h3>
+      <div>
+        <p>微分方程式に偶然の力を加えると、<strong>確率微分方程式</strong>になります。代表例が、レヴィ過程で駆動されるオルンシュタイン・ウーレンベック過程です。</p>
+        <div class="math"><math display="block"><mi>d</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mo>−</mo><mi>θ</mi><msub><mi>X</mi><mi>t</mi></msub><mi>d</mi><mi>t</mi><mo>+</mo><mi>d</mi><msub><mi>Z</mi><mi>t</mi></msub></math></div>
+        <p><math><mi>θ</mi><mo>></mo><mn>0</mn></math> は中心へ引き戻す力の強さ、<math><msub><mi>Z</mi><mi>t</mi></msub></math> は系を揺らすレヴィ過程です。どこから出発しても、時間がたつと出発点の影響は薄れ、同じ確率的な変動に落ち着きます。このような長期的な安定性の代表が<strong>エルゴード性</strong>で、1本の長い観測データから系の性質を推測するための土台になります。</p>
+        <figure class="sim">
+          <div class="panels n2">
+            <div><div><img src="images/ou.svg" alt="ブラウン運動で駆動される過程の9本の軌跡" width="480" height="320"></div><p><b>ブラウン運動で駆動</b></p></div>
+            <div><div><img src="images/ouj.svg" alt="安定過程で駆動される過程の9本の軌跡" width="480" height="320"></div><p><b>安定過程で駆動</b></p></div>
+          </div>
+          <figcaption>異なる9点から出発した軌跡。引き戻されながら、左は連続に、右はときどき跳びながら変動する。横軸は時間で、縮尺は左右とも同じ。</figcaption>
+        </figure>
+        <details>
+          <summary>自分で描いてみる <span>（RとYUIMAのコード）</span></summary>
+          <p>このページのシミュレーションには、確率過程の統計解析のためのRパッケージ<a href="https://cran.r-project.org/package=yuima">YUIMA</a>を用いました。次のコードで、右の図のような軌跡を描けます。</p>
+          <pre><code>install.packages("yuima")   # 初回のみ
+library(yuima)
+
+# dX = -X dt + 0.8 dZ（Z は指数1.5の安定過程）
+model &lt;- setModel(drift = "-x", jump.coeff = "0.8",
+                  measure.type = "code",
+                  measure = list(df = "rstable(z, 1.5, 0, 1, 0)"),
+                  solve.variable = "x")
+
+path &lt;- simulate(model, xinit = 10,
+                 sampling = setSampling(Terminal = 8, n = 1200))
+plot(path)</code></pre>
+        </details>
+      </div>
+    </section>
+    <h2 class="part" id="lab-research">研究内容 <span>偶然の動きから法則を読む</span></h2>
+    <section>
+      <h3>研究概要</h3>
+      <div>
+        <p>確率過程モデルに関連する統計推測を研究しています。とくにレヴィ過程の汎関数として定まる統計量の分布近似を基盤に、統計的モデル評価法や多変量解析手法の開発と基礎理論の構築、また個体群動態・相互作用動態の統計推測への展開、さらにそれらの計算機への実装に取り組んでいます。確率過程の統計推測のために本質的となる極限定理のほか、必要に応じてエルゴード性などの長期安定性も研究対象としています。</p>
+      </div>
+    </section>
+    <section>
+      <h3>統計推測：<br>軌跡から法則へ</h3>
+      <div>
+        <p>入門の章では、法則を決めて軌跡を作りました。統計推測はその逆で、観測された軌跡から、背後の法則を決める未知の値（たとえば <span class="nw"><math><mi>θ</mi></math>）</span>を推定します。データが偶然に左右される以上、推定値も偶然に左右されます。</p>
+        <p>では、推定値はどのくらいばらつくのでしょうか。観測期間 <math><mi>T</mi></math> が長くなると、推定値は真の値のまわりに集中し、そのばらつきは正規分布で近似できるようになります。このように、データが増えていくときの推定量のふるまいを極限定理によって調べるのが<strong>漸近推測</strong>です。</p>
+        <figure class="sim">
+          <div class="panels n3">
+            <div><div><img src="images/qmle-25.svg" alt="観測期間25のときの推定値の分布" width="480" height="320"><span class="ticks"><i>0</i><i>1</i><i>2</i></span></div><p><b>観測期間 25</b></p></div>
+            <div><div><img src="images/qmle-100.svg" alt="観測期間100のときの推定値の分布" width="480" height="320"><span class="ticks"><i>0</i><i>1</i><i>2</i></span></div><p><b>観測期間 100</b></p></div>
+            <div><div><img src="images/qmle-400.svg" alt="観測期間400のときの推定値の分布" width="480" height="320"><span class="ticks"><i>0</i><i>1</i><i>2</i></span></div><p><b>観測期間 400</b></p></div>
+          </div>
+          <figcaption>ブラウン運動で駆動されるオルンシュタイン・ウーレンベック過程について、<math><mi>θ</mi></math> の推定をそれぞれ500回繰り返した結果。真の値は1。青は推定値の分布、橙色の曲線は理論から導かれる正規分布（観測期間25では、範囲外の3回を省いて表示）。</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h3>研究テーマ</h3>
+      <div>
+        <dl>
+          <dt>レヴィ過程で駆動される確率過程の漸近推測</dt>
+          <dd>跳びを含むデータでは、正規分布を前提とする標準的な方法がうまく働かないことがあります。次の2点を柱に研究しています。
+            <ul>
+              <li>効率性・頑健性・高い実用性の両立：精度が高く、異常値に強く、実際に速く計算できる推定法を作る。</li>
+              <li>モデル評価：候補となる複数のモデルから、データに合うものを選ぶ基準を作る。</li>
+            </ul>
+          </dd>
+          <dt>統計学における確率近似法</dt>
+          <dd>そのままでは扱いにくい統計量や計算を、扱いやすい確率的な対象で近似する方法を研究しています。</dd>
+          <dt>確率過程の安定性</dt>
+          <dd>時間がたつと系がどのような状態に、どのくらいの速さで落ち着くのかを調べています。統計推測の理論を支える性質です。</dd>
+        </dl>
+      </div>
+    </section>
+    <h2 class="part" id="lab-fields">応用分野 <span>現在関心のあるテーマ</span></h2>
+    <section>
+      <h3>数理生物学</h3>
       <div>
         <p><strong>確率力学系の統計推測</strong></p>
         <p>神経細胞の膜電位のような生体の動きは、同じ条件で繰り返し測っても毎回異なる軌跡を描きます。そこで、軌跡の中のゆらぎと、軌跡ごとの個体差の両方を取り入れた「混合効果をもつ確率微分方程式」を用います。高頻度に観測されたデータから、このモデルを少ない計算量で推定する方法を提案し、その理論的性質を示しました。</p>
@@ -41,7 +171,7 @@
           <img src="images/neuron.png" width="848" height="535" alt="神経細胞の膜電位の観測軌跡と、推定したモデルによるシミュレーション軌跡">
           <figcaption>神経細胞の膜電位の軌跡（240本）。黒が観測値、灰色が推定したモデルから生成した1000本の軌跡、緑の破線がその95%予測区間。電位は200倍に拡大。出典：Delattre and Masuda (2026), Figure 2(a)。</figcaption>
         </figure>
-        <h3>関連論文</h3>
+        <h4>関連論文</h4>
         <ul class="list">
           <li>M. Delattre and H. Masuda, <a href="https://doi.org/10.1214/26-EJS2617" lang="en">Quasi-likelihood inference for SDE with mixed-effects observed at high frequency</a>, <i>Electronic Journal of Statistics</i> 20(2) (2026), 5873–5914.</li>
           <li>Y. Cheng and H. Masuda, <a href="https://doi.org/10.1007/s00180-025-01686-3" lang="en">Quasi-likelihood-based EM algorithm for regime-switching SDE</a>, <i>Computational Statistics</i> 41, 44 (2026).</li>
@@ -50,7 +180,7 @@
       </div>
     </section>
     <section>
-      <h2>生命科学</h2>
+      <h3>生命科学</h3>
       <div>
         <p><strong>生態学、ヘルスケアなど</strong></p>
         <p>医療や健康のデータでは、多数の人を長期間にわたって追跡します。測定の回数や間隔は人によって異なり、値の変わり方にも個人差があります。こうした経時データ（縦断データ）を、集団に共通する傾向、個人差、時間的に連続するゆらぎに分けて捉えるモデルと、その推測理論を研究しています。</p>
@@ -59,7 +189,7 @@
           <img src="images/bilirubin.png" width="1185" height="837" alt="二つの治療群における血清ビリルビン値の患者ごとの推移">
           <figcaption>原発性胆汁性胆管炎の患者さんの血清ビリルビン値の推移（初回値との対数比）。左がD-ペニシラミン群、右がプラセボ群で、1本の線が一人に対応する。横軸は割り付けからの年数。出典：Imamura and Masuda, arXiv:2412.00796, Figure 4。</figcaption>
         </figure>
-        <h3>関連論文</h3>
+        <h4>関連論文</h4>
         <ul class="list">
           <li>T. Imamura and H. Masuda, <a href="https://arxiv.org/abs/2412.00796" lang="en">Gaussian quasi-likelihood analysis for non-Gaussian linear mixed-effects model with system noise</a>, arXiv:2412.00796.</li>
           <li>T. Imamura, H. Masuda, and H. Tajima, <a href="https://doi.org/10.1016/j.spl.2024.110074" lang="en">On local likelihood asymptotics for Gaussian mixed-effects model with system noise</a>, <i>Statistics and Probability Letters</i> 208, 110074 (2024).</li>
@@ -68,7 +198,7 @@
       </div>
     </section>
     <section>
-      <h2>脳画像の<br>生物統計学</h2>
+      <h3>脳画像の<br>生物統計学</h3>
       <div>
         <p><strong>低頻度・高頻度データに基づく時空間従属性の統計解析</strong></p>
         <p>脳画像からは、脳の各部位の時間変化と、部位どうしの関わりについての情報が得られます。その従属性を確率過程の統計学で捉えることに関心があります。</p>
@@ -77,7 +207,7 @@
           <img src="images/spike.png" width="1400" height="810" alt="スパイク状のノイズが混入した確率過程のシミュレーション例">
           <figcaption>スパイク状のノイズが混入した確率過程の例（シミュレーションによるもので、脳画像の実データではない）。出典：Eguchi and Masuda (2026), Figure 1。</figcaption>
         </figure>
-        <h3>関連論文</h3>
+        <h4>関連論文</h4>
         <ul class="list">
           <li>S. Eguchi and H. Masuda, <a href="https://doi.org/10.1016/j.spa.2026.105063" lang="en">Robustified Gaussian quasi-likelihood inference for volatility</a>, <i>Stochastic Processes and their Applications</i> 201, 105063 (2026).</li>
           <li>S. Eguchi and H. Masuda, <a href="https://doi.org/10.1007/s42081-026-00362-0" lang="en">Robustified Gaussian quasi-BIC for volatility</a>, <i>Japanese Journal of Statistics and Data Science</i>, accepted.</li>
@@ -85,7 +215,7 @@
       </div>
     </section>
     <section>
-      <h2>電力需要予測</h2>
+      <h3>電力需要予測</h3>
       <div>
         <p>電力の取引や安定供給では、個々の施設や家庭の需要よりも、地域全体の合計を正確に予測することが重要です。一方で、個々のデータには合計の予測に役立つ情報が含まれています。</p>
         <p>そこで、似た特徴をもつ施設をグループにまとめ、グループごとに合計値を予測する方法を提案しました。グループの数によって、モデルが単純すぎる場合と複雑すぎる場合の間を調整できます。国内の施設の電力消費データに適用し、その有効性を確かめています。</p>
@@ -93,15 +223,15 @@
           <img src="images/electricity.png" width="1400" height="820" alt="63施設の予測残差の相関行列と、12グループに分けた後の相関行列">
           <figcaption>中国地方の63施設における予測残差の相関。左が全施設、右が12グループに分けた後のグループ内の相関。青は正、赤は負の相関。出典：Hirose, Matsui and Masuda, arXiv:2508.15567, Figure 5（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>、余白を調整）。</figcaption>
         </figure>
-        <h3>関連論文</h3>
+        <h4>関連論文</h4>
         <ul class="list">
           <li>K. Hirose, H. Matsui, and H. Masuda, <a href="https://arxiv.org/abs/2508.15567" lang="en">Clustering-based aggregate value regression</a>, arXiv:2508.15567.</li>
           <li>K. L. K. Ho and H. Masuda, <a href="https://doi.org/10.3103/S1066530725600174" lang="en">Adaptive ridge approach to heteroscedastic regression</a>, <i>Mathematical Methods of Statistics</i> 34(3) (2025), 273–300.</li>
         </ul>
       </div>
     </section>
-    <section>
-      <h2>研究室を<br>希望する方へ</h2>
+    <section id="lab-join" class="join">
+      <h3>研究室を<br>希望する方へ</h3>
       <div>
         <p>統計学に基づく数理的手法、とくにランダムなダイナミクスやさまざまな個体群動態に関する統計手法の開発に興味のある方を歓迎します。その根底にある確率過程論や、確率過程によるモデリングそのものを研究テーマとすることもできます。</p>
         <p>セミナーは、相談のうえで決めたテキストを読み、その内容を黒板で解説・発表してもらう形が基本です。</p>
