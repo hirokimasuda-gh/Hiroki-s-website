@@ -161,12 +161,15 @@ plot(path)</code></pre>
       </div>
     </section>
     <h2 class="part" id="lab-fields">応用分野 <span>現在関心のあるテーマ</span></h2>
+    <div class="theme">
+      <h3>生命科学やニューロイメージングにおける<br>確率過程（群）の統計モデリング</h3>
+      <p>生命科学のデータでは、神経細胞、患者さん、脳の部位といった対象の一つひとつが、それぞれの軌跡を描きます。こうした軌跡の集まりを<strong>確率過程の群</strong>とみなし、全体に共通する法則、対象ごとの違い、時間とともに生じるゆらぎを一つのモデルで表して、データから推測します。細かい間隔で測られた高頻度データと、測定がまばらで間隔も不揃いな低頻度データの両方を扱います。</p>
+    </div>
     <section>
-      <h3>数理生物学</h3>
+      <h3>神経細胞の<br>膜電位</h3>
       <div>
-        <p><strong>確率力学系の統計推測</strong></p>
-        <p>神経細胞の膜電位のような生体の動きは、同じ条件で繰り返し測っても毎回異なる軌跡を描きます。そこで、軌跡の中のゆらぎと、軌跡ごとの個体差の両方を取り入れた「混合効果をもつ確率微分方程式」を用います。高頻度に観測されたデータから、このモデルを少ない計算量で推定する方法を提案し、その理論的性質を示しました。</p>
-        <p>また、環境の変化などにより系の状態が切り替わる現象を想定し、状態が直接には観測できない場合の推定アルゴリズムも研究しています。</p>
+        <p><strong>軌跡ごとに異なる確率微分方程式</strong></p>
+        <p>神経細胞の膜電位は、同じ条件で繰り返し測っても毎回異なる軌跡を描きます。そこで、軌跡の中のゆらぎと、軌跡ごとの個体差の両方を取り入れた「混合効果をもつ確率微分方程式」を用います。高頻度に観測されたデータから、このモデルを少ない計算量で推定する方法を提案し、その理論的性質を示しました。</p>
         <figure>
           <img src="images/neuron.png" width="848" height="535" alt="神経細胞の膜電位の観測軌跡と、推定したモデルによるシミュレーション軌跡">
           <figcaption>神経細胞の膜電位の軌跡（240本）。黒が観測値、灰色が推定したモデルから生成した1000本の軌跡、緑の破線がその95%予測区間。電位は200倍に拡大。出典：Delattre and Masuda (2026), Figure 2(a)。</figcaption>
@@ -174,15 +177,13 @@ plot(path)</code></pre>
         <h4>関連論文</h4>
         <ul class="list">
           <li>M. Delattre and H. Masuda, <a href="https://doi.org/10.1214/26-EJS2617" lang="en">Quasi-likelihood inference for SDE with mixed-effects observed at high frequency</a>, <i>Electronic Journal of Statistics</i> 20(2) (2026), 5873–5914.</li>
-          <li>Y. Cheng and H. Masuda, <a href="https://doi.org/10.1007/s00180-025-01686-3" lang="en">Quasi-likelihood-based EM algorithm for regime-switching SDE</a>, <i>Computational Statistics</i> 41, 44 (2026).</li>
-          <li>Y. Cheng and H. Masuda, <a href="https://doi.org/10.3934/dcdsb.2025056" lang="en">Statistical inference for ergodic diffusion with Markovian switching</a>, <i>Discrete and Continuous Dynamical Systems Series B</i> 30(10) (2025), 3910–3940.</li>
         </ul>
       </div>
     </section>
     <section>
-      <h3>生命科学</h3>
+      <h3>医療・健康の<br>経時データ</h3>
       <div>
-        <p><strong>生態学、ヘルスケアなど</strong></p>
+        <p><strong>個人差とゆらぎを分けて捉える</strong></p>
         <p>医療や健康のデータでは、多数の人を長期間にわたって追跡します。測定の回数や間隔は人によって異なり、値の変わり方にも個人差があります。こうした経時データ（縦断データ）を、集団に共通する傾向、個人差、時間的に連続するゆらぎに分けて捉えるモデルと、その推測理論を研究しています。</p>
         <p>一人ひとりの変動の大きさそのものに個人差がある場合のモデルも扱っています。日常生活の中で気分や症状を繰り返し記録するデータの分析などが動機となっています。</p>
         <figure>
@@ -198,7 +199,7 @@ plot(path)</code></pre>
       </div>
     </section>
     <section>
-      <h3>脳画像の<br>生物統計学</h3>
+      <h3>脳画像</h3>
       <div>
         <p><strong>低頻度・高頻度データに基づく時空間従属性の統計解析</strong></p>
         <p>脳画像からは、脳の各部位の時間変化と、部位どうしの関わりについての情報が得られます。その従属性を確率過程の統計学で捉えることに関心があります。</p>
@@ -215,7 +216,23 @@ plot(path)</code></pre>
       </div>
     </section>
     <section>
-      <h3>電力需要予測</h3>
+      <h3>状態が<br>切り替わる系</h3>
+      <div>
+        <p><strong>隠れた状態の推測</strong></p>
+        <p>生物をとりまく環境などが変わると、系のふるまいが急に変わることがあります。そこで、ふるまいの異なる複数の確率微分方程式が、ランダムな時刻に切り替わるモデルを用います。どの状態にあるかを直接には観測できない場合も含めて、推定法とその理論を研究しており、生態学などへの応用に関心があります。</p>
+        <h4>関連論文</h4>
+        <ul class="list">
+          <li>Y. Cheng and H. Masuda, <a href="https://doi.org/10.1007/s00180-025-01686-3" lang="en">Quasi-likelihood-based EM algorithm for regime-switching SDE</a>, <i>Computational Statistics</i> 41, 44 (2026).</li>
+          <li>Y. Cheng and H. Masuda, <a href="https://doi.org/10.3934/dcdsb.2025056" lang="en">Statistical inference for ergodic diffusion with Markovian switching</a>, <i>Discrete and Continuous Dynamical Systems Series B</i> 30(10) (2025), 3910–3940.</li>
+        </ul>
+      </div>
+    </section>
+    <div class="theme">
+      <h3>電力需要の予測</h3>
+      <p>多数の対象を同時に扱うという視点は、エネルギーの分野でも役立ちます。</p>
+    </div>
+    <section>
+      <h3>多数の施設の<br>合計を予測する</h3>
       <div>
         <p>電力の取引や安定供給では、個々の施設や家庭の需要よりも、地域全体の合計を正確に予測することが重要です。一方で、個々のデータには合計の予測に役立つ情報が含まれています。</p>
         <p>そこで、似た特徴をもつ施設をグループにまとめ、グループごとに合計値を予測する方法を提案しました。グループの数によって、モデルが単純すぎる場合と複雑すぎる場合の間を調整できます。国内の施設の電力消費データに適用し、その有効性を確かめています。</p>
