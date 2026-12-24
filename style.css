@@ -38,10 +38,10 @@ h2 span{font-weight:400;color:var(--sub)}
 .intro{margin-bottom:56px}
 .intro h1{font-size:52px;margin-bottom:16px}
 
-.cv{--gutter:220px;--gap:40px}  /* the CV has longer headings */
-
 /* Heading on the left, content on the right */
 section{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);gap:0 var(--gap);border-top:1px solid var(--line);padding:24px 0 40px}
+/* CV: heading on its own line, content below it from the left edge */
+.cv section{grid-template-columns:minmax(0,1fr);gap:14px}
 .group{border-top:1px solid var(--line);padding:24px 0 16px}
 .group + .year{border-top:0;padding-top:0}
 .year{border-top:0;padding:0 0 12px}
@@ -59,9 +59,10 @@ li ul li::before{content:"–";position:absolute;left:0}
 ol.pubs{padding-left:40px}
 ol.pubs > li::marker{color:var(--sub);font-size:15px;font-variant-numeric:tabular-nums}
 ol.pubs + ul.pubs{padding-left:40px}
-.rows > li{display:grid;grid-template-columns:228px minmax(0,1fr);gap:0 20px}
+.rows > li{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);gap:0 var(--gap);align-items:baseline}
 .rows > li + li{margin-top:12px}
-.rows .d{color:var(--sub);font-variant-numeric:tabular-nums}
+.rows .d{color:var(--sub);font-size:15px;font-variant-numeric:tabular-nums}
+.rows .d:lang(ja){white-space:nowrap}
 .inline{display:flex;flex-wrap:wrap;gap:8px 28px}
 details{border-top:1px solid var(--line)}
 summary{padding:20px 0;font-weight:600;color:var(--accent);cursor:pointer}
