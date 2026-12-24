@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><!-- draft: remove this line when the site goes public -->
+  <title>研究室案内 | 増田 弘毅</title>
+  <meta name="description" content="増田弘毅研究室（東京大学大学院数理科学研究科）の案内">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="name" href="index-ja.html">増田 弘毅</a>
+    <nav aria-label="メインメニュー">
+      <a href="index-ja.html">ホーム</a>
+      <a href="publications.html" hreflang="en">論文</a>
+      <a href="talks.html" hreflang="en">講演</a>
+      <a href="lab-ja.html" aria-current="page">研究室</a>
+      <a href="cv-ja.html">経歴</a>
+      <a class="lang" href="index.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main class="lab">
+    <p class="modified">最終更新: 2026年12月24日</p>
+    <h1>研究室案内</h1>
+    <section>
+      <h2>研究室の紹介</h2>
+      <div>
+        <p>時間とともに不規則に変動する現象を確率過程でモデル化し、観測データからその仕組みを推測するための統計学を研究しています。対象は、神経細胞の電位、患者さんごとの検査値の推移、脳画像、電力需要など多岐にわたります。</p>
+        <p>個別のデータ解析にとどまらず、推定法がなぜ、どの程度信頼できるのかを数学的に明らかにし、実際に計算できる手法として提供することを目指しています。以下では、現在関心のある応用分野を、最近の論文とともに紹介します。</p>
+      </div>
+    </section>
+    <section>
+      <h2>数理生物学</h2>
+      <div>
+        <p><strong>確率力学系の統計推測</strong></p>
+        <p>神経細胞の膜電位のような生体の動きは、同じ条件で繰り返し測っても毎回異なる軌跡を描きます。そこで、軌跡の中のゆらぎと、軌跡ごとの個体差の両方を取り入れた「混合効果をもつ確率微分方程式」を用います。高頻度に観測されたデータから、このモデルを少ない計算量で推定する方法を提案し、その理論的性質を示しました。</p>
+        <p>また、環境の変化などにより系の状態が切り替わる現象を想定し、状態が直接には観測できない場合の推定アルゴリズムも研究しています。</p>
+        <figure>
+          <img src="images/neuron.png" width="848" height="535" alt="神経細胞の膜電位の観測軌跡と、推定したモデルによるシミュレーション軌跡">
+          <figcaption>神経細胞の膜電位の軌跡（240本）。黒が観測値、灰色が推定したモデルから生成した1000本の軌跡、緑の破線がその95%予測区間。電位は200倍に拡大。出典：Delattre and Masuda (2026), Figure 2(a)。</figcaption>
+        </figure>
+        <h3>関連論文</h3>
+        <ul class="list">
+          <li>M. Delattre and H. Masuda, <a href="https://doi.org/10.1214/26-EJS2617" lang="en">Quasi-likelihood inference for SDE with mixed-effects observed at high frequency</a>, <i>Electronic Journal of Statistics</i> 20(2) (2026), 5873–5914.</li>
+          <li>Y. Cheng and H. Masuda, <a href="https://doi.org/10.1007/s00180-025-01686-3" lang="en">Quasi-likelihood-based EM algorithm for regime-switching SDE</a>, <i>Computational Statistics</i> 41, 44 (2026).</li>
+          <li>Y. Cheng and H. Masuda, <a href="https://doi.org/10.3934/dcdsb.2025056" lang="en">Statistical inference for ergodic diffusion with Markovian switching</a>, <i>Discrete and Continuous Dynamical Systems Series B</i> 30(10) (2025), 3910–3940.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>生命科学</h2>
+      <div>
+        <p><strong>生態学、ヘルスケアなど</strong></p>
+        <p>医療や健康のデータでは、多数の人を長期間にわたって追跡します。測定の回数や間隔は人によって異なり、値の変わり方にも個人差があります。こうした経時データ（縦断データ）を、集団に共通する傾向、個人差、時間的に連続するゆらぎに分けて捉えるモデルと、その推測理論を研究しています。</p>
+        <p>一人ひとりの変動の大きさそのものに個人差がある場合のモデルも扱っています。日常生活の中で気分や症状を繰り返し記録するデータの分析などが動機となっています。</p>
+        <figure>
+          <img src="images/bilirubin.png" width="1185" height="837" alt="二つの治療群における血清ビリルビン値の患者ごとの推移">
+          <figcaption>原発性胆汁性胆管炎の患者さんの血清ビリルビン値の推移（初回値との対数比）。左がD-ペニシラミン群、右がプラセボ群で、1本の線が一人に対応する。横軸は割り付けからの年数。出典：Imamura and Masuda, arXiv:2412.00796, Figure 4。</figcaption>
+        </figure>
+        <h3>関連論文</h3>
+        <ul class="list">
+          <li>T. Imamura and H. Masuda, <a href="https://arxiv.org/abs/2412.00796" lang="en">Gaussian quasi-likelihood analysis for non-Gaussian linear mixed-effects model with system noise</a>, arXiv:2412.00796.</li>
+          <li>T. Imamura, H. Masuda, and H. Tajima, <a href="https://doi.org/10.1016/j.spl.2024.110074" lang="en">On local likelihood asymptotics for Gaussian mixed-effects model with system noise</a>, <i>Statistics and Probability Letters</i> 208, 110074 (2024).</li>
+          <li>Y. Fujinaga and H. Masuda, <a href="https://doi.org/10.1007/s42081-023-00207-0" lang="en">Mixed-effects location-scale model based on generalized hyperbolic distribution</a>, <i>Japanese Journal of Statistics and Data Science</i> 6 (2023), 669–704.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>脳画像の<br>生物統計学</h2>
+      <div>
+        <p><strong>低頻度・高頻度データに基づく時空間従属性の統計解析</strong></p>
+        <p>脳画像からは、脳の各部位の時間変化と、部位どうしの関わりについての情報が得られます。その従属性を確率過程の統計学で捉えることに関心があります。</p>
+        <p>基盤となる研究の一つが、異常値に強い推定法です。脳画像の計測では、本来の信号にスパイク状のノイズが混ざることがあります。急な跳びやスパイクが混入しても、変動の大きさ（ボラティリティ）を安定して推定し、適切なモデルを選ぶ方法を提案しています。</p>
+        <figure>
+          <img src="images/spike.png" width="1400" height="810" alt="スパイク状のノイズが混入した確率過程のシミュレーション例">
+          <figcaption>スパイク状のノイズが混入した確率過程の例（シミュレーションによるもので、脳画像の実データではない）。出典：Eguchi and Masuda (2026), Figure 1。</figcaption>
+        </figure>
+        <h3>関連論文</h3>
+        <ul class="list">
+          <li>S. Eguchi and H. Masuda, <a href="https://doi.org/10.1016/j.spa.2026.105063" lang="en">Robustified Gaussian quasi-likelihood inference for volatility</a>, <i>Stochastic Processes and their Applications</i> 201, 105063 (2026).</li>
+          <li>S. Eguchi and H. Masuda, <a href="https://doi.org/10.1007/s42081-026-00362-0" lang="en">Robustified Gaussian quasi-BIC for volatility</a>, <i>Japanese Journal of Statistics and Data Science</i>, accepted.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>電力需要予測</h2>
+      <div>
+        <p>電力の取引や安定供給では、個々の施設や家庭の需要よりも、地域全体の合計を正確に予測することが重要です。一方で、個々のデータには合計の予測に役立つ情報が含まれています。</p>
+        <p>そこで、似た特徴をもつ施設をグループにまとめ、グループごとに合計値を予測する方法を提案しました。グループの数によって、モデルが単純すぎる場合と複雑すぎる場合の間を調整できます。国内の施設の電力消費データに適用し、その有効性を確かめています。</p>
+        <figure>
+          <img src="images/electricity.png" width="1400" height="820" alt="63施設の予測残差の相関行列と、12グループに分けた後の相関行列">
+          <figcaption>中国地方の63施設における予測残差の相関。左が全施設、右が12グループに分けた後のグループ内の相関。青は正、赤は負の相関。出典：Hirose, Matsui and Masuda, arXiv:2508.15567, Figure 5（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>、余白を調整）。</figcaption>
+        </figure>
+        <h3>関連論文</h3>
+        <ul class="list">
+          <li>K. Hirose, H. Matsui, and H. Masuda, <a href="https://arxiv.org/abs/2508.15567" lang="en">Clustering-based aggregate value regression</a>, arXiv:2508.15567.</li>
+          <li>K. L. K. Ho and H. Masuda, <a href="https://doi.org/10.3103/S1066530725600174" lang="en">Adaptive ridge approach to heteroscedastic regression</a>, <i>Mathematical Methods of Statistics</i> 34(3) (2025), 273–300.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>研究室を<br>希望する方へ</h2>
+      <div>
+        <ul class="list todo">
+          <li>［記入待ち］受け入れの対象と、入試に関する案内</li>
+          <li>［記入待ち］セミナーの進め方、予備知識、参考書</li>
+          <li>［記入待ち］学生の研究テーマの例、修了後の進路</li>
+          <li>［記入待ち］問い合わせ方法</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© Hiroki Masuda</span>
+  </footer>
+</div>
+</body>
+</html>
