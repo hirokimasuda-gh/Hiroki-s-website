@@ -186,7 +186,7 @@ plot(path)</code></pre>
         <p>神経細胞の膜電位は、同じ条件で繰り返し測っても毎回異なる軌跡を描きます。そこで、軌跡の中のゆらぎと、軌跡ごとの個体差の両方を取り入れた「混合効果をもつ確率微分方程式」を用います。高頻度に観測されたデータから、このモデルを少ない計算量で推定する方法を提案し、その理論的性質を示しました。</p>
         <figure>
           <img src="images/neuron.png" width="848" height="535" alt="神経細胞の膜電位の観測軌跡と、推定したモデルによるシミュレーション軌跡">
-          <figcaption>神経細胞の膜電位の軌跡（240本）。黒が観測値、灰色が推定したモデルから生成した1000本の軌跡、緑の破線がその95%予測区間。電位は200倍に拡大。出典：Delattre and Masuda (2026), Figure 2(a)。</figcaption>
+          <figcaption>神経細胞の膜電位の軌跡（240本）。黒が観測値、灰色が推定したモデルから生成した1000本の軌跡、緑の破線がその95%予測区間。電位は200倍に拡大。出典：Delattre and Masuda (2026), Figure 2(a)。<small>© 原論文：<span lang="en">M. Delattre and H. Masuda, “Quasi-likelihood inference for SDE with mixed-effects observed at high frequency”, <i>Electronic Journal of Statistics</i> 20(2) (2026), 5873–5914. <a href="https://doi.org/10.1214/26-EJS2617">doi:10.1214/26-EJS2617</a></span></small></figcaption>
         </figure>
         <h4>関連論文</h4>
         <ul class="list">
@@ -220,7 +220,7 @@ plot(path)</code></pre>
         <p>基盤となる研究の一つが、異常値に強い推定法です。脳画像の計測では、本来の信号にスパイク状のノイズが混ざることがあります。急な跳びやスパイクが混入しても、変動の大きさ（ボラティリティ）を安定して推定し、適切なモデルを選ぶ方法を提案しています。</p>
         <figure>
           <img src="images/spike.png" width="1400" height="810" alt="スパイク状のノイズが混入した確率過程のシミュレーション例">
-          <figcaption>スパイク状のノイズが混入した確率過程の例（シミュレーションによるもので、脳画像の実データではない）。出典：Eguchi and Masuda (2026), Figure 1。</figcaption>
+          <figcaption>スパイク状のノイズが混入した確率過程の例（シミュレーションによるもので、脳画像の実データではない）。出典：Eguchi and Masuda (2026), Figure 1。<small>© 原論文：<span lang="en">S. Eguchi and H. Masuda, “Robustified Gaussian quasi-likelihood inference for volatility”, <i>Stochastic Processes and their Applications</i> 201 (2026), 105063. <a href="https://doi.org/10.1016/j.spa.2026.105063">doi:10.1016/j.spa.2026.105063</a>. © 2026 The Authors. Published by Elsevier B.V. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span></small></figcaption>
         </figure>
         <h4>関連論文</h4>
         <ul class="list">
