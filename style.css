@@ -73,8 +73,11 @@ ul,ol{margin:0;padding:0}
 ul{list-style:none}
 .list > li + li{margin-top:12px}
 li ul{margin-top:4px}
-li ul li{color:var(--sub);padding-left:20px;position:relative}
-li ul li::before{content:"–";position:absolute;left:0}
+li ul li{color:var(--sub)}
+li ul li,.over li{padding-left:20px;position:relative}
+.over ul{margin-top:12px}
+.over li + li{margin-top:6px}
+li ul li::before,.over li::before{content:"–";position:absolute;left:0}
 .pubs > li{margin-bottom:20px}
 .pubs .t,.pubs .r{display:block}
 .pubs .t,.lab .list a{font-weight:600}
