@@ -30,7 +30,8 @@ html:lang(ja) body{line-height:1.75}
 .top a:focus-visible,.band a:focus-visible{outline-color:var(--on)}
 nav{display:flex;flex-wrap:wrap;gap:0 28px}
 nav .lang{font-size:15px}
-nav a[aria-current]{color:var(--on);font-weight:600;box-shadow:inset 0 -2px var(--on)}
+nav a[aria-current]{color:var(--on);font-weight:600;box-shadow:inset 0 -2px currentColor}
+nav .lab-link,nav .lab-link:hover,nav .lab-link[aria-current]{color:#ffd84d}
 
 h1{font-size:40px;font-weight:600;line-height:1.15;letter-spacing:-.015em;margin:0}
 h2,h3{font-size:17px;font-weight:700;line-height:1.5;margin:0;text-wrap:balance}
